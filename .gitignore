@@ -10,3 +10,6 @@ wheels/
 .venv
 .env
 trace.log
+
+# Ignored files
+tests/test_practica.py
