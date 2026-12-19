@@ -1,0 +1,21 @@
+[project]
+name = "incident-desk-ai-agent"
+version = "0.1.0"
+description = "A multi-agent system that "
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=3.63.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."] 
+testpaths = ["tests"] 
