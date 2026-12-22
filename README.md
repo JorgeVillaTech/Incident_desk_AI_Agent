@@ -2,7 +2,7 @@
 
 A progressive, test-driven build of an enterprise AI agent system. It starts with a hand-written agent loop and grows, phase by phase, into a multi-agent, RAG-backed workflow with human approval, tracing and evaluation.
 
-**Status (December 2026):** Phase 0 in progress. A hand-written triage agent with three tools, input validation (the same Pydantic model also generates the tool schema), a loop trace log and an automated test suite. Everything beyond Phase 0 is a plan, not a claim; see the [roadmap](#roadmap) and [current limitations](#current-limitations).
+**Status (December 2026):** Phase 0 complete. A hand-written triage agent with three tools, input validation (the same Pydantic model also generates the tool schema), a loop trace log and an automated test suite. Everything beyond Phase 0 is a plan, not a claim; see the [roadmap](#roadmap) and [current limitations](#current-limitations).
 
 ---
 
@@ -47,9 +47,9 @@ trace: one log line per cycle (tool requested, result, final answer)
 **Target (final state):**
 
 ```
-Browser (Next.js + CopilotKit)              Phase 5 (short version first)
+Browser (Next.js + CopilotKit)              Phase 6 (short version first)
         |  AG-UI events (HTTP + SSE)
-Node.js gateway (auth, streaming proxy)     Phase 6 (later)
+Node.js gateway (auth, streaming proxy)     Phase 5 (later)
         |
 FastAPI service (AG-UI endpoint)            Phase 1
         |
@@ -105,8 +105,8 @@ Target data model: `conversations`, `messages`, `tickets`, `tool_calls`, `kb_doc
 | Persistence and RAG | PostgreSQL, pgvector, async SQLAlchemy, Alembic | 2 |
 | Agent framework | Microsoft Agent Framework (MAF): single agent, sessions, middleware, observability | 3 |
 | Multi-agent and protocols | MAF workflows (sequential, concurrent, handoff, agents as tools), human-in-the-loop approvals, MCP | 4 |
-| User interface | Next.js, CopilotKit, AG-UI | 5 |
-| Gateway | Node.js, TypeScript, Fastify/Express | 6 |
+| Gateway | Node.js, TypeScript, Fastify/Express | 5 |
+| User interface | Next.js, CopilotKit, AG-UI | 6 |
 | Packaging | Docker, Docker Compose | 7 |
 | Cloud | Azure: Container Registry, Container Apps, managed PostgreSQL, Key Vault, Application Insights, managed identity, Azure OpenAI/Foundry, GitHub Actions | 8 |
 | Orchestration | Kubernetes: kind locally, then AKS; manifests or Helm | 9 |
@@ -117,13 +117,13 @@ Target windows as of December 2026. Phases 0 to 4 get the most depth.
 
 | Phase | Deliverable | Target | Status |
 |---|---|---|---|
-| 0. Agent fundamentals (Python, no framework) | Single-file agent, 3 tools, Pydantic validation and tool schema, pytest suite, loop trace log, `asyncio` basics | Dec 2026 | In progress |
+| 0. Agent fundamentals (Python, no framework) | Single-file agent, 3 tools, Pydantic validation and tool schema, pytest suite, loop trace log, `asyncio` basics | Dec 2026 | Done |
 | 1. FastAPI | Streaming `/chat` endpoint with OpenAPI docs and tests | Late Dec to early Jan | Planned |
 | 2. PostgreSQL + pgvector | Migrated schema, persisted conversations, tickets and tool-call logs, working RAG tool | January | Planned |
 | 3. MAF, single agent | Triage agent on MAF plus an evaluation set (about 20 prompts) measuring tool-selection accuracy | Late Jan to mid Feb | Planned |
 | 4. MAF, multi-agent + MCP | Knowledge, Action and Supervisor agents; approval before ticket creation; ticket tools served over MCP and used from two clients | Mid to late Feb | Planned |
-| 5. CopilotKit + AG-UI | Short version: a small app showing the agent's steps live and one approval card | Early March | Planned |
-| 6 to 9. Node, Docker, Azure, Kubernetes | Gateway, `docker compose up`, public Azure deployment with CI/CD, Kubernetes manifests | After March, or minimal versions | Planned |
+| 6. CopilotKit + AG-UI | Short version: a small app showing the agent's steps live and one approval card | Early March | Planned |
+| 5, 7, 8, 9. Node, Docker, Azure, Kubernetes | Gateway, `docker compose up`, public Azure deployment with CI/CD, Kubernetes manifests | After March, or minimal versions | Planned |
 | Capstone | Incident Desk with 3+ agents on AKS, with tests, evals and observability | After the phases above | Planned |
 
 A phase closes only when its project runs and a self-check quiz scores 80% or higher.
