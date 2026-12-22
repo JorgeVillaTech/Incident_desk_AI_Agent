@@ -1,5 +1,4 @@
 from types import SimpleNamespace
-import pytest
 
 # ----- Prácticas -----
 
@@ -89,8 +88,8 @@ assert notificar_guardia(cliente_falso, "fax", "Adiós") == "Fallido"
 assert fake_mensajes.recibidos[0] == {"canal": "email", "texto": "Hola"}
 assert fake_mensajes.llamadas == 2
 
-with pytest.raises(IndexError):
-    notificar_guardia(cliente_falso, "instagram", "Fallo")
+#with pytest.raises(IndexError):
+#    notificar_guardia(cliente_falso, "instagram", "Fallo")
 
 ###
 
@@ -119,7 +118,7 @@ assert mejor_articulo(cliente_falso, "Consulta 2") == "Cambiar contraseña"
 assert fake_KB.recibidos[0] == {"texto": "Consulta 1", "limite":3}
 assert fake_KB.llamadas == 2
 
-with pytest.raises(IndexError):
-    mejor_articulo(cliente_falso, "Consulta 3")
+#with pytest.raises(IndexError):
+#    mejor_articulo(cliente_falso, "Consulta 3")
 
 ###

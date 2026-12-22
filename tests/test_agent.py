@@ -1,6 +1,6 @@
 from agent import search_kb, get_ticket, create_ticket, run_agent
 from types import SimpleNamespace
-import agent, pytest
+import agent, pytest, asyncio, time
 
 def test_search_kb(): # Nombre del test_
     resultado = search_kb("VPN no funciona") # Lo que devuelve search_kb
@@ -352,3 +352,51 @@ def test_create_ticket_status_invalido(monkeypatch):
     assert resultado_status_invalido.startswith("Error")
     assert "status" in resultado_status_invalido
     assert len(tickets_falso) == 1
+
+def test_priority_status_invalidos(monkeypatch):
+
+    tickets_falso = {    
+        1: {"title": "ticket prueba 1", "description": "Descripción falsa 1", "priority": "low", "status": "en proceso"}, 
+    }
+
+    monkeypatch.setattr(agent, "TICKETS", tickets_falso)
+
+    resultado = agent.create_ticket("Prueba priority y status inválidos", "Descripción falsa", "lower", "procesamiento")
+
+    assert resultado.startswith("Error")
+    assert "low" in resultado
+    assert "priority" in resultado
+    assert "proceso" in resultado
+    assert "status" in resultado
+    assert len(tickets_falso) == 1
+
+# Async/Await
+
+async def search_kb_falsa():
+    await asyncio.sleep(3)
+    return "Respuesta a búsqueda falsa."
+
+async def get_ticket_falso():
+    await asyncio.sleep(5)
+    return "Respuesta ticket falso"
+
+async def main():
+    inicio = time.perf_counter()
+    r1, r2 = await asyncio.gather(
+        search_kb_falsa(),
+        get_ticket_falso()
+    )
+    fin = time.perf_counter()
+    print(r1, r2)
+    print(f"Tardó {fin-inicio:.1} segundos en ejecutar ambas funciones con gather.")
+
+async def main2():
+    inicio = time.perf_counter()
+    r3 = await search_kb_falsa()
+    r4= await get_ticket_falso()
+    fin = time.perf_counter()
+    print(r3, r4)
+    print(f"Tardó {fin-inicio:.1f} segundos en ejecutar ambas funciones por separado.") # .numberf --> .1f muestra 1 decimal en el tiempo
+
+asyncio.run(main())
+asyncio.run(main2())

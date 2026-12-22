@@ -14,6 +14,7 @@ TICKETS = {
     2: {"title": "Base de datos", "description": "La base de datos está bloqueada", "priority": "high", "status": "pendiente"}
 } # Dict global con los tickets registrados
 
+    
 class TicketNuevo(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     title: str = Field(min_length=3)
@@ -82,17 +83,8 @@ tools = [{
     "type": "function",
     "function": {
         "name": "create_ticket",
-        "description": "Registra un nuevo ticket en el diccionario global TICKETS con el id siguiente al último registro. El ticket debe contener title como string, description como string, priority como string entre las opciones de low, medium y high, y el status correspondiente que puede ser pendiente, en proceso, finalizado, en revisión.",
-        "parameters": {
-            "type": "object",
-            "properties": {
-                "title": {"type": "string"},
-                "description": {"type": "string"},
-                "priority": {"type": "string", "enum": ["low", "medium", "high"]},
-                "status": {"type": "string", "enum": ["pendiente", "en proceso", "finalizado", "en revisión"]}
-            },
-            "required": ["title", "description", "priority", "status"]
-        },
+        "description": "Crea un ticket nuevo cuando el usuario reporta un incidente que aún no tiene ticket. Devuelve el id asignado.",
+        "parameters": TicketNuevo.model_json_schema()
     },
 }
 ]
@@ -131,4 +123,4 @@ if __name__ == "__main__": # permite ejecutar el archivo con uv run agent.py sin
     client = OpenAI() # Se crea el cliente, toma la API key del modelo y accede al LLM
     logging.basicConfig(filename="trace.log", level=logging.INFO) # basicConfg registra en trace.log lo que se guarde en logging.info
 
-    print(run_agent("La VPN falla desde esta mañana. ¿Qué puedo hacer y qué prioridad tiene?", client))
+    print(run_agent("Crea un ticket: la impresora del piso 2 no imprime, prioridad media", client))
